@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكاني الشامل | للأواني المنزلية</title>
 <meta name="description" content="موقع مكاني الشامل للأواني المنزلية، وحساباتنا في سناب شات وتيك توك.">
-<meta name="theme-color" content="#2B1608">
+<meta name="theme-color" content="#204677">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="مكاني الشامل">
 <meta property="og:description" content="للأواني المنزلية: اضغط الموقع وتوصل لنا.">
@@ -19,29 +19,30 @@
   @font-face { font-family: "Almarai"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/almarai-400.woff2) format("woff2"); }
   @font-face { font-family: "Almarai"; font-weight: 700 800; font-style: normal; font-display: swap; src: url(fonts/almarai-800.woff2) format("woff2"); }
 
-  /* ---------- tokens from the Makani logo: 60 warm cream / 30 espresso brown / 10 gold ---------- */
+  /* ---------- tokens from the Makani logo: 60 cool white / 30 navy / 10 yellow (+ the logo's teal and green as small diamonds) ---------- */
   :root {
-    --canvas: #F8F1E5;            /* 60% */
-    --surface: #FFFCF6;
-    --on-canvas: #2B1608;
-    --muted: #6B5440;
-    --line: #EADBC4;
-    --main: #2B1608;              /* 30% espresso */
-    --main-2: #4A2A12;
-    --on-main: #F6EAD3;
-    --gold: #E3BC66;              /* 10% */
-    --gold-hi: #F6DA94;
-    --gold-lo: #B8883A;
-    --gold-rgb: 227,188,102;
-    --on-gold: #2B1608;
-    --shadow: 0 1px 2px rgba(43,22,8,.06), 0 10px 26px rgba(43,22,8,.10);
-    --shadow-hi: 0 2px 4px rgba(43,22,8,.08), 0 18px 40px rgba(43,22,8,.20);
+    --canvas: #F4F7FB;            /* 60% */
+    --surface: #FFFFFF;
+    --on-canvas: #13294A;
+    --muted: #50627A;
+    --line: #DCE4EF;
+    --main: #204677;              /* 30% navy */
+    --main-2: #2D5C96;
+    --on-main: #FFFFFF;
+    --accent: #F7C339;            /* 10% yellow */
+    --accent-hi: #FFD766;
+    --accent-lo: #E0A91E;
+    --on-accent: #13294A;
+    --teal: #23A3C1;
+    --green: #3DAD59;
+    --shadow: 0 1px 2px rgba(19,41,74,.06), 0 10px 26px rgba(19,41,74,.10);
+    --shadow-hi: 0 2px 4px rgba(19,41,74,.08), 0 18px 40px rgba(19,41,74,.20);
     --radius: 22px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --canvas: #170D06; --surface: #24150A; --on-canvas: #F3E7D3; --muted: #CDB797; --line: #3A2614;
-      --main: #2B1608; --main-2: #5A3618; --on-main: #F6EAD3;
+      --canvas: #0B1422; --surface: #13213A; --on-canvas: #E9F0FA; --muted: #A9B8CC; --line: #22324D;
+      --main: #204677; --main-2: #3A6CAB;
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 26px rgba(0,0,0,.45);
       --shadow-hi: 0 2px 4px rgba(0,0,0,.45), 0 18px 40px rgba(0,0,0,.6);
     }
@@ -51,112 +52,122 @@
   body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--on-canvas);
     font-family: "Almarai", "Segoe UI", Tahoma, sans-serif; line-height: 1.6; overflow-x: hidden; }
   .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* ---------- hero: espresso band that ends in the logo's pointed arch ---------- */
-  .hero { position: relative; z-index: 1; color: var(--on-main); text-align: center; padding: 34px 18px 0; isolation: isolate; }
-  .hero-bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: linear-gradient(180deg, #3A1F0B 0%, #1F1005 100%);
-    -webkit-clip-path: url(#heroClip); clip-path: url(#heroClip); }
-  .hero-line { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .pattern { position: absolute; inset: 0; opacity: .5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23E3BC66' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='24' y='24' width='24' height='24'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3Cpath d='M36 0v12M36 60v12M0 36h12M60 36h12'/%3E%3C/g%3E%3C/svg%3E");
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%); }
-  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
-  .gl1 { width: 300px; height: 300px; top: -110px; left: 50%; margin-left: -150px; background: radial-gradient(circle, rgba(var(--gold-rgb),.30), rgba(var(--gold-rgb),0) 68%); animation: breathe 6s ease-in-out infinite; }
-  .gl2 { width: 220px; height: 220px; top: 120px; right: -90px; background: radial-gradient(circle, rgba(var(--gold-rgb),.20), rgba(var(--gold-rgb),0) 68%); animation: float1 12s ease-in-out infinite; }
-  .gl3 { width: 200px; height: 200px; top: 60px; left: -80px; background: radial-gradient(circle, rgba(var(--gold-rgb),.16), rgba(var(--gold-rgb),0) 68%); animation: float2 14s ease-in-out infinite; }
+  /* diamonds: the logo's three squares, used as the page's moving motif */
+  .dm { position: absolute; display: block; transform: rotate(45deg); border-radius: 3px; }
+  .dm.y { background: var(--accent); } .dm.t { background: var(--teal); } .dm.g { background: var(--green); }
+
+  /* ---------- hero: navy band with the logo's house roof cut into its bottom ---------- */
+  .hero { position: relative; z-index: 1; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #2D5C96 0%, #204677 55%, #1A3A63 100%);
+    color: var(--on-main); text-align: center; padding: 34px 18px 128px; }
+  .hero-fx { position: absolute; inset: 0; pointer-events: none; }
+  .glow { position: absolute; border-radius: 50%; }
+  .gl1 { width: 320px; height: 320px; top: -140px; left: 50%; margin-left: -160px; background: radial-gradient(circle, rgba(255,255,255,.16), rgba(255,255,255,0) 68%); animation: breathe 6s ease-in-out infinite; }
+  .gl2 { width: 240px; height: 240px; top: 90px; right: -110px; background: radial-gradient(circle, rgba(35,163,193,.35), rgba(35,163,193,0) 68%); animation: float1 12s ease-in-out infinite; }
+  .gl3 { width: 220px; height: 220px; top: 40px; left: -100px; background: radial-gradient(circle, rgba(247,195,57,.22), rgba(247,195,57,0) 68%); animation: float2 14s ease-in-out infinite; }
   @keyframes breathe { 0%,100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.18); opacity: 1; } }
-  @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-90px,60px); } }
-  @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(110px,40px); } }
+  @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-100px,60px); } }
+  @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(120px,40px); } }
+  .hero .dm { opacity: .85; animation: drift ease-in-out infinite; }
+  .d1 { width: 16px; height: 16px; top: 34px; right: 10%; animation-duration: 6s; }
+  .d2 { width: 12px; height: 12px; top: 150px; left: 9%; animation-duration: 7.5s; animation-delay: -2s; }
+  .d3 { width: 10px; height: 10px; top: 70px; left: 24%; animation-duration: 5.5s; animation-delay: -1s; }
+  .d4 { width: 14px; height: 14px; top: 210px; right: 13%; animation-duration: 8s; animation-delay: -3s; }
+  .d5 { width: 9px; height: 9px; top: 250px; left: 18%; animation-duration: 6.5s; animation-delay: -4s; }
+  @keyframes drift { 0%,100% { transform: translateY(0) rotate(45deg); opacity: .5; } 50% { transform: translateY(-14px) rotate(135deg); opacity: 1; } }
 
-  /* floating gold "home pins": the logo's own symbol */
-  .pins { position: absolute; inset: 0; pointer-events: none; }
-  .pn { position: absolute; color: var(--gold); opacity: .55; animation: drift ease-in-out infinite; }
-  .pn svg { display: block; width: 100%; height: 100%; }
-  .pn1 { width: 30px; height: 30px; top: 30px; right: 9%; animation-duration: 6s; }
-  .pn2 { width: 22px; height: 22px; top: 150px; left: 8%; animation-duration: 7.5s; animation-delay: -2s; }
-  .pn3 { width: 18px; height: 18px; top: 72px; left: 22%; animation-duration: 5.5s; animation-delay: -1s; opacity: .4; }
-  .pn4 { width: 24px; height: 24px; top: 200px; right: 12%; animation-duration: 8s; animation-delay: -3s; }
-  @keyframes drift { 0%,100% { transform: translateY(0) rotate(-6deg); opacity: .35; } 50% { transform: translateY(-14px) rotate(6deg); opacity: .8; } }
-
-  .logo { position: relative; display: inline-block; width: 128px; height: 128px; border-radius: 50%; padding: 5px;
-    background: conic-gradient(from 210deg, var(--gold-lo), var(--gold-hi), var(--gold), var(--gold-lo), var(--gold-hi), var(--gold-lo));
-    box-shadow: 0 12px 30px rgba(0,0,0,.45); animation: rise .5s ease-out backwards; transition: transform .35s ease-out; }
-  .logo img { display: block; width: 118px; height: 118px; border-radius: 50%; background: #2B1608; }
-  .logo:hover, .logo:active { transform: translateY(-3px) rotate(-3deg) scale(1.03); }
-  h1 { margin: 14px 0 0; font-size: 2.1rem; line-height: 1.3; font-weight: 800; color: #F6EAD3; animation: rise .5s .05s ease-out backwards; }
-  .tag { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--gold); font-weight: 800; font-size: 1.05rem; animation: rise .5s .1s ease-out backwards; }
-  .tag::before, .tag::after { content: ""; width: 34px; height: 1.5px; background: linear-gradient(90deg, rgba(var(--gold-rgb),0), var(--gold)); }
-  .tag::after { transform: scaleX(-1); }
-  .shop { margin: 16px auto 0; }
-  .hero-space { height: 100px; }
+  .plate { position: relative; display: inline-block; padding: 12px 16px; border-radius: 28px; background: #FFFFFF;
+    box-shadow: 0 14px 34px rgba(5,18,40,.35); animation: rise .5s ease-out backwards; transition: transform .35s ease-out, box-shadow .35s ease-out; }
+  .plate img { display: block; width: 176px; height: auto; aspect-ratio: 882 / 756; }
+  .plate:hover, .plate:active { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 20px 40px rgba(5,18,40,.45); }
+  .tag { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 0; font-weight: 800; font-size: 1.15rem; color: #FFFFFF; animation: rise .5s .08s ease-out backwards; }
+  .tag i { position: relative; width: 9px; height: 9px; }
+  .tag i::before { content: ""; position: absolute; inset: 0; transform: rotate(45deg); border-radius: 2px; background: var(--accent); }
+  .tag i:last-child::before { background: var(--teal); }
+  .shop-slot { margin-top: 16px; }
+  /* the house roof (canvas colour) rising into the navy, with the three diamonds inside */
+  .roof { position: absolute; left: 50%; bottom: -1px; width: 236px; height: 118px; margin-left: -118px; background: var(--canvas);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .roof-dms { position: absolute; left: 50%; bottom: 14px; width: 84px; height: 62px; margin-left: -42px; }
+  .roof-dms .dm { width: 24px; height: 24px; }
+  .roof-dms .y { top: 0; left: 30px; animation: pop 3s ease-in-out infinite; }
+  .roof-dms .t { top: 30px; left: 0; animation: pop 3s ease-in-out .3s infinite; }
+  .roof-dms .g { top: 30px; right: 0; animation: pop 3s ease-in-out .6s infinite; }
+  @keyframes pop { 0%,100% { transform: rotate(45deg) scale(1); } 50% { transform: rotate(45deg) scale(1.15); } }
 
   /* ---------- content ---------- */
-  .wrap { position: relative; z-index: 2; max-width: 540px; margin: 22px auto 0; padding: 0 16px; will-change: transform; }
+  .wrap { position: relative; z-index: 2; max-width: 540px; margin: 26px auto 0; padding: 0 16px; will-change: transform; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
   .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px 18px 18px; box-shadow: var(--shadow); overflow: hidden;
+    padding: 22px 18px 18px; box-shadow: var(--shadow); overflow: hidden;
     transition: transform .3s ease-out, box-shadow .3s ease-out, border-color .3s ease-out; animation: rise .45s .15s ease-out backwards; }
-  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi), var(--gold-lo)); }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--green) 0 33.3%, var(--accent) 33.3% 66.6%, var(--teal) 66.6% 100%); }
   .top { display: flex; align-items: center; gap: 12px; }
-  .ico { flex: none; width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: var(--main); color: var(--gold); }
-  @media (prefers-color-scheme: dark) { .ico { background: #3A2312; box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb),.45); } }
-  .ico svg { width: 26px; height: 26px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .ico { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--main); color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { .ico { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); } }
+  .ico svg { width: 30px; height: 30px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
   .card:hover .ico svg, .card:active .ico svg { transform: translateY(-4px) scale(1.08); }
   .name { margin: 0; font-size: 1.25rem; font-weight: 800; }
   .area { margin: 0; color: var(--muted); font-size: .95rem; }
   .meta { display: flex; align-items: center; gap: 7px; margin: 12px 0 0; color: var(--muted); font-size: .94rem; }
-  .meta svg { width: 17px; height: 17px; flex: none; color: var(--gold-lo); }
-  .badge { position: absolute; top: 18px; inset-inline-end: 16px; background: var(--gold); color: var(--on-gold); font-weight: 800; font-size: .85rem; padding: 4px 12px; border-radius: 999px; }
+  .meta svg { width: 17px; height: 17px; flex: none; color: var(--teal); }
+  .badge { position: absolute; top: 20px; inset-inline-end: 16px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: .85rem; padding: 4px 12px; border-radius: 999px; }
   .actions { display: flex; gap: 10px; margin-top: 16px; }
   .btn { position: relative; overflow: hidden; flex: 1; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     border-radius: 16px; font: inherit; font-weight: 800; font-size: 1.04rem; text-decoration: none; cursor: pointer; border: 0;
     -webkit-tap-highlight-color: transparent; transition: transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out, color .2s ease-out, filter .2s ease-out; }
   .btn svg { width: 21px; height: 21px; flex: none; transition: transform .3s ease-out; }
   .btn:active { transform: scale(.96); }
-  .btn:focus-visible, .soc:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .btn-gold { color: var(--on-gold); background: linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); box-shadow: 0 8px 22px rgba(var(--gold-rgb),.38); }
-  .btn-gold::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: 0; background: linear-gradient(100deg, transparent, rgba(255,250,235,.7), transparent);
+  .btn:focus-visible, .soc:focus-visible, .plate:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .btn-main { color: var(--on-accent); background: var(--accent); box-shadow: 0 8px 22px rgba(224,169,30,.35); }
+  .btn-main::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: 0; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
     transform: translateX(-160%) skewX(-18deg); animation: sheen 1s ease-out 1.2s 1; }
   @keyframes sheen { from { transform: translateX(-160%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
   .btn-line { flex: 0 0 auto; padding: 0 20px; background: transparent; color: var(--on-canvas); border: 2px solid var(--main); }
-  @media (prefers-color-scheme: dark) { .btn-line { border-color: rgba(var(--gold-rgb),.55); } }
+  @media (prefers-color-scheme: dark) { .btn-line { border-color: var(--main-2); } }
   .btn-line:active { background: var(--main); color: var(--on-main); }
   .btn-off { background: var(--line); color: var(--muted); cursor: default; }
   @media (hover: hover) {
-    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hi); border-color: rgba(var(--gold-rgb),.6); }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hi); border-color: rgba(35,163,193,.45); }
     .btn:hover { transform: translateY(-2px); }
-    .btn-gold:hover { filter: brightness(1.05); box-shadow: 0 14px 30px rgba(var(--gold-rgb),.5); }
-    .btn-gold:hover::after { animation: sheen .7s ease-out; }
-    .btn-gold:hover svg { transform: translateY(-3px); }
+    .btn-main:hover { background: var(--accent-hi); box-shadow: 0 14px 30px rgba(224,169,30,.45); }
+    .btn-main:hover::after { animation: sheen .7s ease-out; }
+    .btn-main:hover svg { transform: translateY(-3px); }
     .btn-line:hover { background: var(--main); color: var(--on-main); }
     .btn-line:hover svg { animation: ring .5s ease-in-out; }
   }
   @keyframes ring { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
 
-  /* follow section */
   .follow { margin-top: 26px; text-align: center; animation: rise .45s .25s ease-out backwards; }
   .follow h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 1rem; font-weight: 800; color: var(--muted); }
-  .follow h2::before, .follow h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb),.8), transparent); }
-  .follow h2 svg { width: 18px; height: 18px; color: var(--gold-lo); }
+  .follow h2::before, .follow h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent); }
+  .follow h2 i { position: relative; width: 8px; height: 8px; }
+  .follow h2 i::before { content: ""; position: absolute; inset: 0; transform: rotate(45deg); border-radius: 2px; background: var(--green); }
+  .follow h2 i:last-of-type::before { background: var(--accent); }
   .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
   .soc { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 16px; border-radius: 18px;
-    background: var(--main); color: var(--on-main); border: 1px solid rgba(var(--gold-rgb),.35); text-decoration: none; font-weight: 800; font-size: 1.02rem;
-    box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent; transition: transform .25s ease-out, box-shadow .25s ease-out, border-color .25s ease-out; }
-  .soc svg { width: 22px; height: 22px; color: var(--gold); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+    background: var(--main); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 1.02rem;
+    box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent; transition: transform .25s ease-out, box-shadow .25s ease-out, background-color .25s ease-out; }
+  .soc svg { width: 22px; height: 22px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
   .soc:active { transform: scale(.96); }
   @media (hover: hover) {
-    .soc:hover { transform: translateY(-3px); box-shadow: var(--shadow-hi); border-color: rgba(var(--gold-rgb),.8); }
+    .soc:hover { transform: translateY(-3px); box-shadow: var(--shadow-hi); background: var(--main-2); }
     .soc:hover svg { transform: rotate(-12deg) scale(1.15); }
   }
 
-  /* ---------- footer: a dome-shaped espresso band ---------- */
-  footer { position: relative; z-index: 1; margin-top: 52px; text-align: center; color: var(--on-main); }
-  footer svg.dome { display: block; width: 100%; height: 64px; }
-  .foot { background: var(--main); margin-top: -1px; padding: 4px 16px calc(28px + env(safe-area-inset-bottom)); }
-  .foot p { margin: 0; color: var(--gold); font-weight: 800; }
-  .foot small { display: block; margin-top: 2px; color: rgba(246,234,211,.75); font-size: .88rem; }
-  .shine-line { stroke-dasharray: 90 900; animation: trace 6s linear infinite; }
-  @keyframes trace { from { stroke-dashoffset: 990; } to { stroke-dashoffset: 0; } }
+  /* ---------- footer: navy band whose top is the house roof ---------- */
+  footer { position: relative; z-index: 1; margin-top: 56px; text-align: center; color: #FFFFFF; }
+  .foot-roof { position: relative; height: 70px; }
+  .foot-roof::before { content: ""; position: absolute; inset: 0; background: var(--main); clip-path: polygon(0 100%, 0 70%, 38% 70%, 50% 0, 62% 70%, 100% 70%, 100% 100%); }
+  .foot-roof .dm { width: 14px; height: 14px; }
+  .foot-roof .y { left: calc(50% - 7px); top: 26px; }
+  .foot-roof .t { left: calc(50% - 25px); top: 44px; }
+  .foot-roof .g { left: calc(50% + 11px); top: 44px; }
+  .foot { background: var(--main); margin-top: -1px; padding: 6px 16px calc(28px + env(safe-area-inset-bottom)); }
+  .foot p { margin: 0; font-weight: 800; font-size: 1.05rem; }
+  .foot small { display: block; margin-top: 2px; color: rgba(255,255,255,.78); font-size: .9rem; }
 
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   .paused * { animation-play-state: paused !important; }
@@ -165,47 +176,33 @@
 </head>
 <body>
   <svg class="defs" aria-hidden="true" focusable="false">
-    <clipPath id="heroClip" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.795C.825 .795 .655 .81 .58 .88C.545 .9125 .52 .945 .5 .99C.48 .945 .455 .9125 .42 .88C.345 .81 .175 .795 0 .795Z"/></clipPath>
-    <symbol id="homepin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5a8.2 8.2 0 0 0-8.2 8.2c0 5.6 6.6 11.9 7.6 12.8a.9.9 0 0 0 1.2 0c1-.9 7.6-7.2 7.6-12.8A8.2 8.2 0 0 0 12 1.5zm0 3.6 4.6 4v5.3H13.6v-3.3h-3.2v3.3H7.4V9.1z"/></symbol>
+    <symbol id="mark" viewBox="190 40 650 580"><path fill="currentColor" fill-rule="evenodd" d="M515 64L247 332C226 353 216 385 218 420C221 476 266 540 335 590L695 590C764 540 809 476 812 420C814 385 804 353 783 332ZM335 590V410L515 230L695 410V590Z"/><path fill="currentColor" d="M514 425L552 463L514 501L476 463Z"/></symbol>
   </svg>
 
   <header class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="pattern"></div>
+    <div class="hero-fx" aria-hidden="true">
       <div class="glow gl1"></div><div class="glow gl2"></div><div class="glow gl3"></div>
-      <div class="pins">
-        <span class="pn pn1"><svg><use href="#homepin"/></svg></span>
-        <span class="pn pn2"><svg><use href="#homepin"/></svg></span>
-        <span class="pn pn3"><svg><use href="#homepin"/></svg></span>
-        <span class="pn pn4"><svg><use href="#homepin"/></svg></span>
-      </div>
+      <span class="dm y d1"></span><span class="dm t d2"></span><span class="dm g d3"></span><span class="dm y d4"></span><span class="dm t d5"></span>
     </div>
-    <svg class="hero-line" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="goldline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8883A"/><stop offset=".5" stop-color="#F6DA94"/><stop offset="1" stop-color="#B8883A"/></linearGradient></defs>
-      <path d="M0 318C70 318 138 324 168 352C182 365 192 378 200 396C208 378 218 365 232 352C262 324 330 318 400 318" fill="none" stroke="url(#goldline)" stroke-width="3" vector-effect="non-scaling-stroke"/>
-      <path class="shine-line" d="M0 318C70 318 138 324 168 352C182 365 192 378 200 396C208 378 218 365 232 352C262 324 330 318 400 318" fill="none" stroke="#FFF3D0" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="990"/>
-    </svg>
-    <div class="logo"><img src="logo.webp" alt="شعار مكاني الشامل" width="118" height="118" fetchpriority="high"></div>
-    <h1 id="storeName">مكاني الشامل</h1>
-    <p class="tag" id="tagline">للأواني المنزلية</p>
-    <div id="shopSlot"></div>
-    <div class="hero-space"></div>
+    <div class="plate"><img src="logo.webp" alt="شعار مكاني الشامل" width="882" height="756" fetchpriority="high"></div>
+    <h1 class="sr" id="storeName">مكاني الشامل</h1>
+    <p class="tag" id="tagWrap"><i aria-hidden="true"></i><span id="tagline">للأواني المنزلية</span><i aria-hidden="true"></i></p>
+    <div class="shop-slot" id="shopSlot"></div>
+    <div class="roof" aria-hidden="true"></div>
+    <div class="roof-dms" aria-hidden="true"><span class="dm y"></span><span class="dm t"></span><span class="dm g"></span></div>
   </header>
 
   <main class="wrap">
     <ul class="list" id="list"></ul>
     <section class="follow" id="follow" hidden>
-      <h2><svg aria-hidden="true"><use href="#homepin"/></svg><span>تابعنا</span><svg aria-hidden="true"><use href="#homepin"/></svg></h2>
+      <h2><i aria-hidden="true"></i><span>تابعنا</span><i aria-hidden="true"></i></h2>
       <div class="socials" id="socials"></div>
     </section>
     <noscript><p style="text-align:center">فعّل الجافاسكربت عشان تظهر البيانات.</p></noscript>
   </main>
 
   <footer>
-    <svg class="dome" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 64V40C60 40 120 36 160 22C176 16 190 8 200 0C210 8 224 16 240 22C280 36 340 40 400 40V64Z" fill="var(--main)"/>
-      <path d="M0 40C60 40 120 36 160 22C176 16 190 8 200 0C210 8 224 16 240 22C280 36 340 40 400 40" fill="none" stroke="#E3BC66" stroke-width="2" vector-effect="non-scaling-stroke"/>
-    </svg>
+    <div class="foot-roof" aria-hidden="true"><span class="dm y"></span><span class="dm t"></span><span class="dm g"></span></div>
     <div class="foot"><p id="footName">مكاني الشامل</p><small id="footTag">للأواني المنزلية</small></div>
   </footer>
 
@@ -213,7 +210,7 @@
 <script>
 (function () {
   var ICON = {
-    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#homepin"/></svg>',
+    mark: '<svg aria-hidden="true"><use href="#mark"/></svg>',
     map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -225,19 +222,19 @@
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
   var S = window.STORE || {};
   if (S.name) { document.getElementById("storeName").textContent = S.name; document.getElementById("footName").textContent = S.name; }
-  var tg = document.getElementById("tagline");
-  if (S.tagline) { tg.textContent = S.tagline; document.getElementById("footTag").textContent = S.tagline; } else { tg.remove(); document.getElementById("footTag").remove(); }
-  if (S.shop) document.getElementById("shopSlot").innerHTML = '<a class="btn btn-gold shop" style="display:inline-flex;max-width:280px;width:100%" href="' + esc(S.shop) + '" target="_blank" rel="noopener">' + ICON.bag + '<span>تسوق الآن</span></a>';
+  if (S.tagline) { document.getElementById("tagline").textContent = S.tagline; document.getElementById("footTag").textContent = S.tagline; }
+  else { document.getElementById("tagWrap").remove(); document.getElementById("footTag").remove(); }
+  if (S.shop) document.getElementById("shopSlot").innerHTML = '<a class="btn btn-main" style="display:inline-flex;max-width:280px;width:100%" href="' + esc(S.shop) + '" target="_blank" rel="noopener">' + ICON.bag + '<span>تسوق الآن</span></a>';
 
   var list = document.getElementById("list");
   (window.BRANCHES || []).forEach(function (b, i) {
     var li = document.createElement("li");
     li.className = "card"; li.style.animationDelay = (150 + i * 80) + "ms";
-    var html = '<div class="top"><div class="ico">' + ICON.home + '</div><div><h2 class="name">' + esc(b.name) + '</h2>' + (b.area ? '<p class="area">' + esc(b.area) + '</p>' : '') + '</div></div>';
+    var html = '<div class="top"><div class="ico">' + ICON.mark + '</div><div><h2 class="name">' + esc(b.name) + '</h2>' + (b.area ? '<p class="area">' + esc(b.area) + '</p>' : '') + '</div></div>';
     if (b.soon) html += '<span class="badge">قريباً</span>';
     if (b.hours) html += '<p class="meta">' + ICON.clock + '<span>' + esc(b.hours) + '</span></p>';
     html += '<div class="actions">';
-    if (b.map && !b.soon) html += '<a class="btn btn-gold" href="' + esc(b.map) + '" target="_blank" rel="noopener">' + ICON.map + '<span>الموقع على الخريطة</span></a>';
+    if (b.map && !b.soon) html += '<a class="btn btn-main" href="' + esc(b.map) + '" target="_blank" rel="noopener">' + ICON.map + '<span>الموقع على الخريطة</span></a>';
     else html += '<span class="btn btn-off" aria-disabled="true">' + ICON.map + '<span>الموقع قريباً</span></span>';
     if (b.phone) html += '<a class="btn btn-line" href="tel:' + esc(b.phone) + '" aria-label="اتصال ' + esc(b.name) + '">' + ICON.phone + '<span>اتصال</span></a>';
     html += '</div>';
