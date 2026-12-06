@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكاني الشامل | للأواني المنزلية</title>
+<meta name="description" content="موقع مكاني الشامل للأواني المنزلية، وحساباتنا في سناب شات وتيك توك.">
+<meta name="theme-color" content="#2B1608">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="مكاني الشامل">
+<meta property="og:description" content="للأواني المنزلية: اضغط الموقع وتوصل لنا.">
+<meta property="og:image" content="https://makani-alshamil.pages.dev/og.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="logo.webp" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/almarai-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/almarai-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Almarai"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/almarai-400.woff2) format("woff2"); }
+  @font-face { font-family: "Almarai"; font-weight: 700 800; font-style: normal; font-display: swap; src: url(fonts/almarai-800.woff2) format("woff2"); }
+
+  /* ---------- tokens from the Makani logo: 60 warm cream / 30 espresso brown / 10 gold ---------- */
+  :root {
+    --canvas: #F8F1E5;            /* 60% */
+    --surface: #FFFCF6;
+    --on-canvas: #2B1608;
+    --muted: #6B5440;
+    --line: #EADBC4;
+    --main: #2B1608;              /* 30% espresso */
+    --main-2: #4A2A12;
+    --on-main: #F6EAD3;
+    --gold: #E3BC66;              /* 10% */
+    --gold-hi: #F6DA94;
+    --gold-lo: #B8883A;
+    --gold-rgb: 227,188,102;
+    --on-gold: #2B1608;
+    --shadow: 0 1px 2px rgba(43,22,8,.06), 0 10px 26px rgba(43,22,8,.10);
+    --shadow-hi: 0 2px 4px rgba(43,22,8,.08), 0 18px 40px rgba(43,22,8,.20);
+    --radius: 22px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #170D06; --surface: #24150A; --on-canvas: #F3E7D3; --muted: #CDB797; --line: #3A2614;
+      --main: #2B1608; --main-2: #5A3618; --on-main: #F6EAD3;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 26px rgba(0,0,0,.45);
+      --shadow-hi: 0 2px 4px rgba(0,0,0,.45), 0 18px 40px rgba(0,0,0,.6);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--on-canvas);
+    font-family: "Almarai", "Segoe UI", Tahoma, sans-serif; line-height: 1.6; overflow-x: hidden; }
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* ---------- hero: espresso band that ends in the logo's pointed arch ---------- */
+  .hero { position: relative; z-index: 1; color: var(--on-main); text-align: center; padding: 34px 18px 0; isolation: isolate; }
+  .hero-bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: linear-gradient(180deg, #3A1F0B 0%, #1F1005 100%);
+    -webkit-clip-path: url(#heroClip); clip-path: url(#heroClip); }
+  .hero-line { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .pattern { position: absolute; inset: 0; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23E3BC66' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='24' y='24' width='24' height='24'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3Cpath d='M36 0v12M36 60v12M0 36h12M60 36h12'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%); }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .gl1 { width: 300px; height: 300px; top: -110px; left: 50%; margin-left: -150px; background: radial-gradient(circle, rgba(var(--gold-rgb),.30), rgba(var(--gold-rgb),0) 68%); animation: breathe 6s ease-in-out infinite; }
+  .gl2 { width: 220px; height: 220px; top: 120px; right: -90px; background: radial-gradient(circle, rgba(var(--gold-rgb),.20), rgba(var(--gold-rgb),0) 68%); animation: float1 12s ease-in-out infinite; }
+  .gl3 { width: 200px; height: 200px; top: 60px; left: -80px; background: radial-gradient(circle, rgba(var(--gold-rgb),.16), rgba(var(--gold-rgb),0) 68%); animation: float2 14s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.18); opacity: 1; } }
+  @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-90px,60px); } }
+  @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(110px,40px); } }
+
+  /* floating gold "home pins": the logo's own symbol */
+  .pins { position: absolute; inset: 0; pointer-events: none; }
+  .pn { position: absolute; color: var(--gold); opacity: .55; animation: drift ease-in-out infinite; }
+  .pn svg { display: block; width: 100%; height: 100%; }
+  .pn1 { width: 30px; height: 30px; top: 30px; right: 9%; animation-duration: 6s; }
+  .pn2 { width: 22px; height: 22px; top: 150px; left: 8%; animation-duration: 7.5s; animation-delay: -2s; }
+  .pn3 { width: 18px; height: 18px; top: 72px; left: 22%; animation-duration: 5.5s; animation-delay: -1s; opacity: .4; }
+  .pn4 { width: 24px; height: 24px; top: 200px; right: 12%; animation-duration: 8s; animation-delay: -3s; }
+  @keyframes drift { 0%,100% { transform: translateY(0) rotate(-6deg); opacity: .35; } 50% { transform: translateY(-14px) rotate(6deg); opacity: .8; } }
+
+  .logo { position: relative; display: inline-block; width: 128px; height: 128px; border-radius: 50%; padding: 5px;
+    background: conic-gradient(from 210deg, var(--gold-lo), var(--gold-hi), var(--gold), var(--gold-lo), var(--gold-hi), var(--gold-lo));
+    box-shadow: 0 12px 30px rgba(0,0,0,.45); animation: rise .5s ease-out backwards; transition: transform .35s ease-out; }
+  .logo img { display: block; width: 118px; height: 118px; border-radius: 50%; background: #2B1608; }
+  .logo:hover, .logo:active { transform: translateY(-3px) rotate(-3deg) scale(1.03); }
+  h1 { margin: 14px 0 0; font-size: 2.1rem; line-height: 1.3; font-weight: 800; color: #F6EAD3; animation: rise .5s .05s ease-out backwards; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--gold); font-weight: 800; font-size: 1.05rem; animation: rise .5s .1s ease-out backwards; }
+  .tag::before, .tag::after { content: ""; width: 34px; height: 1.5px; background: linear-gradient(90deg, rgba(var(--gold-rgb),0), var(--gold)); }
+  .tag::after { transform: scaleX(-1); }
+  .shop { margin: 16px auto 0; }
+  .hero-space { height: 100px; }
+
+  /* ---------- content ---------- */
+  .wrap { position: relative; z-index: 2; max-width: 540px; margin: 22px auto 0; padding: 0 16px; will-change: transform; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 18px 18px; box-shadow: var(--shadow); overflow: hidden;
+    transition: transform .3s ease-out, box-shadow .3s ease-out, border-color .3s ease-out; animation: rise .45s .15s ease-out backwards; }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi), var(--gold-lo)); }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .ico { flex: none; width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: var(--main); color: var(--gold); }
+  @media (prefers-color-scheme: dark) { .ico { background: #3A2312; box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb),.45); } }
+  .ico svg { width: 26px; height: 26px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .card:hover .ico svg, .card:active .ico svg { transform: translateY(-4px) scale(1.08); }
+  .name { margin: 0; font-size: 1.25rem; font-weight: 800; }
+  .area { margin: 0; color: var(--muted); font-size: .95rem; }
+  .meta { display: flex; align-items: center; gap: 7px; margin: 12px 0 0; color: var(--muted); font-size: .94rem; }
+  .meta svg { width: 17px; height: 17px; flex: none; color: var(--gold-lo); }
+  .badge { position: absolute; top: 18px; inset-inline-end: 16px; background: var(--gold); color: var(--on-gold); font-weight: 800; font-size: .85rem; padding: 4px 12px; border-radius: 999px; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .btn { position: relative; overflow: hidden; flex: 1; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    border-radius: 16px; font: inherit; font-weight: 800; font-size: 1.04rem; text-decoration: none; cursor: pointer; border: 0;
+    -webkit-tap-highlight-color: transparent; transition: transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out, color .2s ease-out, filter .2s ease-out; }
+  .btn svg { width: 21px; height: 21px; flex: none; transition: transform .3s ease-out; }
+  .btn:active { transform: scale(.96); }
+  .btn:focus-visible, .soc:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn-gold { color: var(--on-gold); background: linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); box-shadow: 0 8px 22px rgba(var(--gold-rgb),.38); }
+  .btn-gold::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: 0; background: linear-gradient(100deg, transparent, rgba(255,250,235,.7), transparent);
+    transform: translateX(-160%) skewX(-18deg); animation: sheen 1s ease-out 1.2s 1; }
+  @keyframes sheen { from { transform: translateX(-160%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
+  .btn-line { flex: 0 0 auto; padding: 0 20px; background: transparent; color: var(--on-canvas); border: 2px solid var(--main); }
+  @media (prefers-color-scheme: dark) { .btn-line { border-color: rgba(var(--gold-rgb),.55); } }
+  .btn-line:active { background: var(--main); color: var(--on-main); }
+  .btn-off { background: var(--line); color: var(--muted); cursor: default; }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hi); border-color: rgba(var(--gold-rgb),.6); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold:hover { filter: brightness(1.05); box-shadow: 0 14px 30px rgba(var(--gold-rgb),.5); }
+    .btn-gold:hover::after { animation: sheen .7s ease-out; }
+    .btn-gold:hover svg { transform: translateY(-3px); }
+    .btn-line:hover { background: var(--main); color: var(--on-main); }
+    .btn-line:hover svg { animation: ring .5s ease-in-out; }
+  }
+  @keyframes ring { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+
+  /* follow section */
+  .follow { margin-top: 26px; text-align: center; animation: rise .45s .25s ease-out backwards; }
+  .follow h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 1rem; font-weight: 800; color: var(--muted); }
+  .follow h2::before, .follow h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb),.8), transparent); }
+  .follow h2 svg { width: 18px; height: 18px; color: var(--gold-lo); }
+  .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .soc { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 16px; border-radius: 18px;
+    background: var(--main); color: var(--on-main); border: 1px solid rgba(var(--gold-rgb),.35); text-decoration: none; font-weight: 800; font-size: 1.02rem;
+    box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent; transition: transform .25s ease-out, box-shadow .25s ease-out, border-color .25s ease-out; }
+  .soc svg { width: 22px; height: 22px; color: var(--gold); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .soc:active { transform: scale(.96); }
+  @media (hover: hover) {
+    .soc:hover { transform: translateY(-3px); box-shadow: var(--shadow-hi); border-color: rgba(var(--gold-rgb),.8); }
+    .soc:hover svg { transform: rotate(-12deg) scale(1.15); }
+  }
+
+  /* ---------- footer: a dome-shaped espresso band ---------- */
+  footer { position: relative; z-index: 1; margin-top: 52px; text-align: center; color: var(--on-main); }
+  footer svg.dome { display: block; width: 100%; height: 64px; }
+  .foot { background: var(--main); margin-top: -1px; padding: 4px 16px calc(28px + env(safe-area-inset-bottom)); }
+  .foot p { margin: 0; color: var(--gold); font-weight: 800; }
+  .foot small { display: block; margin-top: 2px; color: rgba(246,234,211,.75); font-size: .88rem; }
+  .shine-line { stroke-dasharray: 90 900; animation: trace 6s linear infinite; }
+  @keyframes trace { from { stroke-dashoffset: 990; } to { stroke-dashoffset: 0; } }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .paused * { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <clipPath id="heroClip" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.795C.825 .795 .655 .81 .58 .88C.545 .9125 .52 .945 .5 .99C.48 .945 .455 .9125 .42 .88C.345 .81 .175 .795 0 .795Z"/></clipPath>
+    <symbol id="homepin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5a8.2 8.2 0 0 0-8.2 8.2c0 5.6 6.6 11.9 7.6 12.8a.9.9 0 0 0 1.2 0c1-.9 7.6-7.2 7.6-12.8A8.2 8.2 0 0 0 12 1.5zm0 3.6 4.6 4v5.3H13.6v-3.3h-3.2v3.3H7.4V9.1z"/></symbol>
+  </svg>
+
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="pattern"></div>
+      <div class="glow gl1"></div><div class="glow gl2"></div><div class="glow gl3"></div>
+      <div class="pins">
+        <span class="pn pn1"><svg><use href="#homepin"/></svg></span>
+        <span class="pn pn2"><svg><use href="#homepin"/></svg></span>
+        <span class="pn pn3"><svg><use href="#homepin"/></svg></span>
+        <span class="pn pn4"><svg><use href="#homepin"/></svg></span>
+      </div>
+    </div>
+    <svg class="hero-line" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="goldline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8883A"/><stop offset=".5" stop-color="#F6DA94"/><stop offset="1" stop-color="#B8883A"/></linearGradient></defs>
+      <path d="M0 318C70 318 138 324 168 352C182 365 192 378 200 396C208 378 218 365 232 352C262 324 330 318 400 318" fill="none" stroke="url(#goldline)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <path class="shine-line" d="M0 318C70 318 138 324 168 352C182 365 192 378 200 396C208 378 218 365 232 352C262 324 330 318 400 318" fill="none" stroke="#FFF3D0" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="990"/>
+    </svg>
+    <div class="logo"><img src="logo.webp" alt="شعار مكاني الشامل" width="118" height="118" fetchpriority="high"></div>
+    <h1 id="storeName">مكاني الشامل</h1>
+    <p class="tag" id="tagline">للأواني المنزلية</p>
+    <div id="shopSlot"></div>
+    <div class="hero-space"></div>
+  </header>
+
+  <main class="wrap">
+    <ul class="list" id="list"></ul>
+    <section class="follow" id="follow" hidden>
+      <h2><svg aria-hidden="true"><use href="#homepin"/></svg><span>تابعنا</span><svg aria-hidden="true"><use href="#homepin"/></svg></h2>
+      <div class="socials" id="socials"></div>
+    </section>
+    <noscript><p style="text-align:center">فعّل الجافاسكربت عشان تظهر البيانات.</p></noscript>
+  </main>
+
+  <footer>
+    <svg class="dome" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 64V40C60 40 120 36 160 22C176 16 190 8 200 0C210 8 224 16 240 22C280 36 340 40 400 40V64Z" fill="var(--main)"/>
+      <path d="M0 40C60 40 120 36 160 22C176 16 190 8 200 0C210 8 224 16 240 22C280 36 340 40 400 40" fill="none" stroke="#E3BC66" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="foot"><p id="footName">مكاني الشامل</p><small id="footTag">للأواني المنزلية</small></div>
+  </footer>
+
+<script src="store.js"></script>
+<script>
+(function () {
+  var ICON = {
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#homepin"/></svg>',
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+    snapchat: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>'
+  };
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  var S = window.STORE || {};
+  if (S.name) { document.getElementById("storeName").textContent = S.name; document.getElementById("footName").textContent = S.name; }
+  var tg = document.getElementById("tagline");
+  if (S.tagline) { tg.textContent = S.tagline; document.getElementById("footTag").textContent = S.tagline; } else { tg.remove(); document.getElementById("footTag").remove(); }
+  if (S.shop) document.getElementById("shopSlot").innerHTML = '<a class="btn btn-gold shop" style="display:inline-flex;max-width:280px;width:100%" href="' + esc(S.shop) + '" target="_blank" rel="noopener">' + ICON.bag + '<span>تسوق الآن</span></a>';
+
+  var list = document.getElementById("list");
+  (window.BRANCHES || []).forEach(function (b, i) {
+    var li = document.createElement("li");
+    li.className = "card"; li.style.animationDelay = (150 + i * 80) + "ms";
+    var html = '<div class="top"><div class="ico">' + ICON.home + '</div><div><h2 class="name">' + esc(b.name) + '</h2>' + (b.area ? '<p class="area">' + esc(b.area) + '</p>' : '') + '</div></div>';
+    if (b.soon) html += '<span class="badge">قريباً</span>';
+    if (b.hours) html += '<p class="meta">' + ICON.clock + '<span>' + esc(b.hours) + '</span></p>';
+    html += '<div class="actions">';
+    if (b.map && !b.soon) html += '<a class="btn btn-gold" href="' + esc(b.map) + '" target="_blank" rel="noopener">' + ICON.map + '<span>الموقع على الخريطة</span></a>';
+    else html += '<span class="btn btn-off" aria-disabled="true">' + ICON.map + '<span>الموقع قريباً</span></span>';
+    if (b.phone) html += '<a class="btn btn-line" href="tel:' + esc(b.phone) + '" aria-label="اتصال ' + esc(b.name) + '">' + ICON.phone + '<span>اتصال</span></a>';
+    html += '</div>';
+    li.innerHTML = html; list.appendChild(li);
+  });
+
+  var soc = [["snapchat", "سناب شات"], ["tiktok", "تيك توك"], ["instagram", "انستقرام"]].filter(function (s) { return S[s[0]]; });
+  if (soc.length) {
+    var box = document.getElementById("socials");
+    soc.forEach(function (s) { box.insertAdjacentHTML("beforeend", '<a class="soc" href="' + esc(S[s[0]]) + '" target="_blank" rel="noopener">' + ICON[s[0]] + '<span>' + s[1] + '</span></a>'); });
+    document.getElementById("follow").hidden = false;
+  }
+  document.addEventListener("visibilitychange", function () { document.documentElement.classList.toggle("paused", document.hidden); });
+})();
+</script>
+</body>
+</html>
